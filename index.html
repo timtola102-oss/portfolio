@@ -1,11 +1,563 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Creative Developer | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                        }
+                    },
+                    animation: {
+                        'slow-spin': 'spin 12s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="./style.css">
 </head>
-<body>
-    
+
+<body class="bg-slate-50 text-slate-900 dark:bg-[#020617] dark:text-slate-100 selection:bg-brand-500/30">
+
+    <div id="cursor" class="hidden md:block"></div>
+    <div class="mesh-gradient"></div>
+
+    <!-- Navigation -->
+    <nav
+        class="fixed top-6 left-1/2 -translate-x-1/2 w-[100%] max-w-4xl z-50 rounded-2xl border border-slate-200 dark:border-white/10 nav-blur px-6 h-16 flex items-center justify-between shadow-2xl">
+        <a href="#" class="text-xl font-extrabold tracking-tighter">
+            <span class="text-brand-500">Tola</span>.DEV
+        </a>
+
+        <div class="hidden md:flex items-center gap-8 text-sm font-semibold uppercase tracking-widest">
+            <a href="#home" class="hover:text-brand-500 transition-colors">Home</a>
+            <a href="#about" class="hover:text-brand-500 transition-colors">About</a>
+            <a href="#work" class="hover:text-brand-500 transition-colors">Projects</a>
+            <a href="#contact" class="hover:text-brand-500 transition-colors">Hire Me</a>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <a href="#contact"
+                class="hidden sm:block px-5 py-2 bg-brand-500 text-white rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-brand-600 transition-all">Connect</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="bg-white py-32 px-6">
+        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7 text-center lg:text-left reveal">
+                <h2
+                    class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-brand-500/30 bg-brand-500/5 text-brand-500 text-xs font-bold uppercase tracking-widest mb-6">
+                    <span class="relative flex h-2 w-2">
+                        <span
+                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-500"></span>
+                    </span>
+                    Now accepting new projects
+                </h2>
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tight leading-[0.9] mb-8">
+                    Design. <span class="text-brand-500 italic font-light">Code.</span> <br>
+                    <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-indigo-400">Scale.</span>
+                </h1>
+                <p
+                    class="text-slate-500 dark:text-slate-400 text-lg md:text-xl max-w-2xl mb-10 leading-relaxed font-medium">
+                    Full-stack engineer specializing in high-density software solutions and enterprise-grade
+                    architecture.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center gap-6">
+                    <a href="#work"
+                        class="group relative px-8 py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-2xl font-bold transition-all hover:scale-105 active:scale-95 shadow-xl shadow-brand-500/10">
+                        View My Work
+                        <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Profile Picture Container -->
+            <div class="lg:col-span-5 relative reveal flex justify-center lg:justify-end">
+
+                <!-- Soft Glow -->
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <div class="w-[420px] h-[420px] bg-white/10 blur-[120px] rounded-full"></div>
+                </div>
+
+                <!-- Floating Card -->
+                <div class="relative z-10 group animate-float">
+
+                    <!-- Gradient Border -->
+                    <div
+                        class="absolute -inset-[3px] rounded-[3rem] bg-gradient-to-br from-white/40 via-slate-300/20 to-slate-500/20 opacity-80 blur-sm group-hover:opacity-100 transition duration-500">
+                    </div>
+
+                    <!-- Image Wrapper -->
+                    <div
+                        class="relative rounded-[3rem] overflow-hidden border border-white/10 dark:border-white/10 backdrop-blur-xl bg-white/5 dark:bg-slate-900/40 shadow-[0_25px_80px_rgba(0,0,0,0.35)] rotate-2 group-hover:rotate-0 transition-all duration-700 w-[340px] md:w-[420px] aspect-[4/5]">
+
+                        <!-- Image -->
+                        <img src="./img/photo_2026-05-03_10-28-32.jpg" alt="Professional Portrait"
+                            class="w-full h-full object-cover scale-105 group-hover:scale-100 transition-all duration-700">
+
+                        <!-- Overlay -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+
+                        <!-- Shine Effect -->
+                        <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-700">
+                            <div
+                                class="absolute top-0 left-[-120%] w-[60%] h-full bg-white/10 skew-x-12 blur-2xl group-hover:left-[140%] transition-all duration-1000">
+                            </div>
+                        </div>
+
+                        <!-- Content -->
+                        <div
+                            class="absolute bottom-0 left-0 right-0 p-8 translate-y-4 group-hover:translate-y-0 transition duration-500">
+
+                            <p class="text-slate-300 text-sm tracking-[0.2em] uppercase mb-2">
+                                Creative Developer
+                            </p>
+
+                            <h3 class="typing-text text-white text-3xl font-black tracking-tight">
+                                Tola Tim
+                            </h3>
+
+                            <p class="text-slate-300 text-sm md:text-base mt-2">
+                                Lead Architect • UI Engineer • Digital Designer
+                            </p>
+                        </div>
+
+                        <!-- Experience Badge -->
+                        <div
+                            class="absolute top-6 right-6 backdrop-blur-md bg-black/30 border border-white/10 px-4 py-2 rounded-full text-white text-sm font-semibold shadow-lg">
+                            2+ Years
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="bg-white py-32 px-6">
+
+        <!-- Background Decorations -->
+        <div
+            class="absolute top-0 left-0 w-[500px] h-[500px] bg-brand-500/10 blur-[120px] rounded-full -translate-x-1/2 -translate-y-1/2">
+        </div>
+
+        <div
+            class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-purple-500/10 blur-[120px] rounded-full translate-x-1/3 translate-y-1/3">
+        </div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+
+                <!-- Left Content -->
+                <div class="reveal">
+
+                    <div
+                        class="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-brand-500/20 bg-brand-500/5 mb-8">
+                        <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+                        <p class="text-brand-500 font-bold uppercase tracking-[0.25em] text-xs">
+                            My Story
+                        </p>
+                    </div>
+
+                    <h2
+                        class="text-5xl md:text-7xl font-black mb-8 leading-[0.95] tracking-tight text-slate-900 dark:text-white">
+                        Blending
+                        <span class="text-brand-500">engineering</span>
+                        with aesthetic perfection.
+                    </h2>
+
+                    <div class="space-y-7 text-slate-600 dark:text-slate-400 text-lg leading-relaxed max-w-2xl">
+
+                        <p>
+                            I’ve spent the last decade navigating the intersection of
+                            elegant design and scalable engineering — creating products
+                            that are not only functional, but emotionally engaging.
+                        </p>
+
+                        <p>
+                            From distributed systems to refined user interfaces,
+                            I transform ambitious concepts into polished digital
+                            experiences with precision and performance in mind.
+                        </p>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="grid grid-cols-3 gap-8 mt-14">
+
+                        <div
+                            class="group p-6 rounded-3xl bg-slate-100/70 dark:bg-white/5 border border-slate-200 dark:border-white/5 hover:border-brand-500/30 transition duration-500">
+
+                            <p class="text-4xl font-black text-slate-900 dark:text-white mb-2">
+                                10+
+                            </p>
+
+                            <p class="text-xs uppercase font-bold tracking-[0.2em] text-slate-500">
+                                Years Exp.
+                            </p>
+                        </div>
+
+                        <div
+                            class="group p-6 rounded-3xl bg-slate-100/70 dark:bg-white/5 border border-slate-200 dark:border-white/5 hover:border-brand-500/30 transition duration-500">
+
+                            <p class="text-4xl font-black text-slate-900 dark:text-white mb-2">
+                                150+
+                            </p>
+
+                            <p class="text-xs uppercase font-bold tracking-[0.2em] text-slate-500">
+                                Projects
+                            </p>
+                        </div>
+
+                        <div
+                            class="group p-6 rounded-3xl bg-slate-100/70 dark:bg-white/5 border border-slate-200 dark:border-white/5 hover:border-brand-500/30 transition duration-500">
+
+                            <p class="text-4xl font-black text-slate-900 dark:text-white mb-2">
+                                20k
+                            </p>
+
+                            <p class="text-xs uppercase font-bold tracking-[0.2em] text-slate-500">
+                                Community
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 reveal" data-delay="200">
+
+                    <!-- Card -->
+                    <div
+                        class="group relative overflow-hidden rounded-[2rem] p-8 bg-white dark:bg-white/5 border border-slate-200 dark:border-white/5 shadow-xl hover:-translate-y-2 transition-all duration-500">
+
+                        <div
+                            class="absolute inset-0 bg-gradient-to-br from-brand-500/5 to-transparent opacity-0 group-hover:opacity-100 transition duration-500">
+                        </div>
+
+                        <div class="w-14 h-14 rounded-2xl bg-brand-500/10 flex items-center justify-center mb-6">
+                            <i class="fas fa-layer-group text-brand-500 text-xl"></i>
+                        </div>
+
+                        <h4 class="font-bold text-xl mb-3 text-slate-900 dark:text-white">
+                            Architecture
+                        </h4>
+
+                        <p class="text-sm leading-relaxed text-slate-500">
+                            Scalable systems engineered for long-term growth and
+                            enterprise-grade reliability.
+                        </p>
+                    </div>
+
+                    <!-- Card -->
+                    <div
+                        class="group relative overflow-hidden rounded-[2rem] p-8 bg-white dark:bg-white/5 border border-slate-200 dark:border-white/5 shadow-xl hover:-translate-y-2 transition-all duration-500 sm:mt-12">
+
+                        <div
+                            class="absolute inset-0 bg-gradient-to-br from-brand-500/5 to-transparent opacity-0 group-hover:opacity-100 transition duration-500">
+                        </div>
+
+                        <div class="w-14 h-14 rounded-2xl bg-brand-500/10 flex items-center justify-center mb-6">
+                            <i class="fas fa-bolt text-brand-500 text-xl"></i>
+                        </div>
+
+                        <h4 class="font-bold text-xl mb-3 text-slate-900 dark:text-white">
+                            Optimization
+                        </h4>
+
+                        <p class="text-sm leading-relaxed text-slate-500">
+                            High-performance applications tuned for speed,
+                            responsiveness, and perfect Lighthouse scores.
+                        </p>
+                    </div>
+
+                    <!-- Card -->
+                    <div
+                        class="group relative overflow-hidden rounded-[2rem] p-8 bg-white dark:bg-white/5 border border-slate-200 dark:border-white/5 shadow-xl hover:-translate-y-2 transition-all duration-500">
+
+                        <div
+                            class="absolute inset-0 bg-gradient-to-br from-brand-500/5 to-transparent opacity-0 group-hover:opacity-100 transition duration-500">
+                        </div>
+
+                        <div class="w-14 h-14 rounded-2xl bg-brand-500/10 flex items-center justify-center mb-6">
+                            <i class="fas fa-mobile-alt text-brand-500 text-xl"></i>
+                        </div>
+
+                        <h4 class="font-bold text-xl mb-3 text-slate-900 dark:text-white">
+                            Mobile First
+                        </h4>
+
+                        <p class="text-sm leading-relaxed text-slate-500">
+                            Responsive interfaces crafted to feel seamless across
+                            every screen and device.
+                        </p>
+                    </div>
+
+                    <!-- Card -->
+                    <div
+                        class="group relative overflow-hidden rounded-[2rem] p-8 bg-white dark:bg-white/5 border border-slate-200 dark:border-white/5 shadow-xl hover:-translate-y-2 transition-all duration-500 sm:mt-12">
+
+                        <div
+                            class="absolute inset-0 bg-gradient-to-br from-brand-500/5 to-transparent opacity-0 group-hover:opacity-100 transition duration-500">
+                        </div>
+
+                        <div class="w-14 h-14 rounded-2xl bg-brand-500/10 flex items-center justify-center mb-6">
+                            <i class="fas fa-paint-brush text-brand-500 text-xl"></i>
+                        </div>
+
+                        <h4 class="font-bold text-xl mb-3 text-slate-900 dark:text-white">
+                            UI Design
+                        </h4>
+
+                        <p class="text-sm leading-relaxed text-slate-500">
+                            Clean, modern interfaces with strong visual hierarchy
+                            and pixel-perfect execution.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Compact Work Section -->
+    <section id="work" class="bg-white py-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8 reveal">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-black mb-4">Project <span class="text-brand-500">Archive</span>
+                    </h2>
+                    <p class="text-slate-500 text-lg">High-density collection of recent builds and contributions.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button
+                        class="px-4 py-2 rounded-full bg-brand-500 text-white text-xs font-bold uppercase tracking-tighter shadow-lg shadow-brand-500/20">All
+                        Work</button>
+                    <button
+                        class="px-4 py-2 rounded-full glass border-slate-200 dark:border-white/10 text-xs font-bold uppercase tracking-tighter hover:border-brand-500/50 transition-all">SaaS</button>
+                    <button
+                        class="px-4 py-2 rounded-full glass border-slate-200 dark:border-white/10 text-xs font-bold uppercase tracking-tighter hover:border-brand-500/50 transition-all">Web3</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Project Item 1 -->
+                <div
+                    class="project-card glass border border-slate-200 dark:border-white/5 flex flex-col h-full reveal group">
+                    <div class="aspect-[4/3] overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=600"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                            alt="Project Preview">
+                        <div
+                            class="absolute inset-0 bg-brand-500/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span
+                                class="px-4 py-2 bg-white text-black font-bold rounded-lg transform translate-y-4 group-hover:translate-y-0 transition-transform">View
+                                Case Study</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg mb-2">Nexus Analytics</h3>
+                        <p class="text-slate-500 text-sm mb-4 line-clamp-2">Enterprise BI dashboard for real-time market
+                            tracking.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[10px] font-bold uppercase text-brand-500">React</span>
+                            <span class="text-[10px] font-bold uppercase text-slate-400">AWS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Item 2 -->
+                <div class="project-card glass border border-slate-200 dark:border-white/5 flex flex-col h-full reveal group"
+                    data-delay="100">
+                    <div class="aspect-[4/3] overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=600"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                            alt="Project Preview">
+                        <div
+                            class="absolute inset-0 bg-brand-500/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span
+                                class="px-4 py-2 bg-white text-black font-bold rounded-lg transform translate-y-4 group-hover:translate-y-0 transition-transform">View
+                                Demo</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg mb-2">CryptoVault</h3>
+                        <p class="text-slate-500 text-sm mb-4 line-clamp-2">Secure digital asset wallet with biometric
+                            security.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[10px] font-bold uppercase text-brand-500">Swift</span>
+                            <span class="text-[10px] font-bold uppercase text-slate-400">Web3</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Item 3 (Micro-Card Style) -->
+                <div class="project-card glass border border-slate-200 dark:border-white/5 p-6 flex flex-col h-full reveal"
+                    data-delay="200">
+                    <div class="flex justify-between items-center mb-6">
+                        <div
+                            class="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center text-indigo-500">
+                            <i class="fas fa-code-branch text-xl"></i>
+                        </div>
+                        <a href="#" class="text-slate-400 hover:text-brand-500"><i class="fab fa-github"></i></a>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">DevQuick CLI</h3>
+                    <p class="text-slate-500 text-sm mb-4">Open source scaffolding tool for microservice architectures.
+                    </p>
+                    <div class="mt-auto pt-4 border-t border-slate-100 dark:border-white/5">
+                        <span class="text-[10px] font-bold text-brand-500">GO / RUST</span>
+                    </div>
+                </div>
+
+                <!-- Project Item 4 (Micro-Card Style) -->
+                <div class="project-card glass border border-slate-200 dark:border-white/5 p-6 flex flex-col h-full reveal"
+                    data-delay="300">
+                    <div class="flex justify-between items-center mb-6">
+                        <div
+                            class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-emerald-500">
+                            <i class="fas fa-shield-alt text-xl"></i>
+                        </div>
+                        <a href="#" class="text-slate-400 hover:text-brand-500"><i
+                                class="fas fa-external-link-alt"></i></a>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Sentinel Auth</h3>
+                    <p class="text-slate-500 text-sm mb-4">Custom OAuth2 implementation for high-security environments.
+                    </p>
+                    <div class="mt-auto pt-4 border-t border-slate-100 dark:border-white/5">
+                        <span class="text-[10px] font-bold text-brand-500">SECURITY</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-16 text-center reveal">
+                <button
+                    class="px-8 py-4 glass border border-slate-200 dark:border-white/10 rounded-2xl font-bold hover:bg-brand-500 hover:text-white transition-all">Discover
+                    More Work</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Contact Section -->
+    <section id="contact" class="bg-white py-32 px-6">
+        <div
+            class="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-96 h-96 bg-brand-500/10 blur-[120px] rounded-full">
+        </div>
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+
+                <div class="reveal">
+                    <h2 class="text-5xl md:text-7xl font-black mb-8 leading-tight">Let's build <br><span
+                            class="text-brand-500">together.</span></h2>
+                    <p class="text-slate-500 dark:text-slate-400 text-lg mb-12 max-w-lg">
+                        I'm currently available for freelance projects and consulting. If you have an idea that needs a
+                        professional touch, I'd love to hear it.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
+                        <a href="mailto:hello@jd.dev"
+                            class="glass p-6 rounded-2xl border border-slate-200 dark:border-white/5 hover:border-brand-500/50 transition-all group">
+                            <i
+                                class="fas fa-envelope text-brand-500 mb-4 text-xl group-hover:scale-110 transition-transform"></i>
+                            <h4 class="font-bold mb-1">Email Me</h4>
+                            <p class="text-sm text-slate-500">hello@jd.dev</p>
+                        </a>
+                        <a href="#"
+                            class="glass p-6 rounded-2xl border border-slate-200 dark:border-white/5 hover:border-brand-500/50 transition-all group">
+                            <i
+                                class="fab fa-whatsapp text-green-500 mb-4 text-xl group-hover:scale-110 transition-transform"></i>
+                            <h4 class="font-bold mb-1">WhatsApp</h4>
+                            <p class="text-sm text-slate-500">+1 (555) 000-0000</p>
+                        </a>
+                    </div>
+
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-[0.3em] text-slate-400 mb-6">Digital Presence</p>
+                        <div class="flex gap-6">
+                            <a href="#" class="text-2xl text-slate-400 hover:text-brand-500 transition-colors"><i
+                                    class="fab fa-linkedin"></i></a>
+                            <a href="#" class="text-2xl text-slate-400 hover:text-brand-500 transition-colors"><i
+                                    class="fab fa-github"></i></a>
+                            <a href="#" class="text-2xl text-slate-400 hover:text-brand-500 transition-colors"><i
+                                    class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal" data-delay="200">
+                    <div
+                        class="glass p-8 md:p-12 rounded-[2.5rem] border border-slate-200 dark:border-white/10 shadow-2xl relative">
+                        <h3 class="text-2xl font-bold mb-8">Send a Message</h3>
+                        <form id="contact-form" class="space-y-8">
+                            <div class="relative">
+                                <input type="text" id="name" placeholder=" " required
+                                    class="block w-full bg-transparent border-b-2 border-slate-200 dark:border-slate-700 py-3 focus:outline-none focus:border-brand-500 transition-colors text-lg">
+                                <label for="name"
+                                    class="absolute left-0 top-3 text-slate-400 pointer-events-none transition-all origin-left">Full
+                                    Name</label>
+                            </div>
+                            <div class="relative">
+                                <input type="email" id="email" placeholder=" " required
+                                    class="block w-full bg-transparent border-b-2 border-slate-200 dark:border-slate-700 py-3 focus:outline-none focus:border-brand-500 transition-colors text-lg">
+                                <label for="email"
+                                    class="absolute left-0 top-3 text-slate-400 pointer-events-none transition-all origin-left">Email
+                                    Address</label>
+                            </div>
+                            <div class="relative">
+                                <textarea id="message" rows="4" placeholder=" " required
+                                    class="block w-full bg-transparent border-b-2 border-slate-200 dark:border-slate-700 py-3 focus:outline-none focus:border-brand-500 transition-colors text-lg resize-none"></textarea>
+                                <label for="message"
+                                    class="absolute left-0 top-3 text-slate-400 pointer-events-none transition-all origin-left">Project
+                                    Details</label>
+                            </div>
+                            <button type="submit"
+                                class="w-full py-5 bg-brand-500 hover:bg-brand-600 text-white rounded-2xl font-bold text-lg transition-all shadow-lg shadow-brand-500/20 active:scale-[0.98] flex items-center justify-center gap-3">
+                                <span>Initialize Project</span>
+                                <i class="fas fa-long-arrow-right"></i>
+                            </button>
+                        </form>
+                        <div id="form-feedback" class="hidden mt-8 p-4 rounded-xl text-center font-medium"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+        class="py-12 border-t border-slate-200 dark:border-white/5 text-center bg-white dark:bg-[#020617] transition-colors">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <p class="text-slate-500 text-xs font-bold uppercase tracking-[0.3em]">
+                &copy; 2024 JD.DEV — AVAILABLE WORLDWIDE
+            </p>
+            <div class="flex gap-8 text-xs font-bold uppercase tracking-widest text-slate-400">
+                <a href="#" class="hover:text-brand-500 transition-colors">Privacy</a>
+                <a href="#" class="hover:text-brand-500 transition-colors">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./script.js">
+
+    </script>
 </body>
+
 </html>
